@@ -165,6 +165,14 @@
 </div>
 
 <script>
+  // Toujours ouvrir la page en haut (pas de #jeux gardé dans l'adresse, pas de position mémorisée)
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+  addEventListener("pageshow", () => window.scrollTo(0, 0));
+  document.querySelector('a[href="#jeux"]').addEventListener("click", e => {
+    e.preventDefault(); document.getElementById("jeux").scrollIntoView({ behavior: "smooth" });
+  });
   /* ============================================================
      LISTE DES JEUX
      Pour ajouter un jeu : mettre son dossier dans le dépôt
