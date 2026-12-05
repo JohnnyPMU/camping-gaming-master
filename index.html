@@ -2,59 +2,201 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les Jeux Michto – Le Camping Gaming Master</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Camping Gaming Master – Les Jeux Michto</title>
+<meta name="description" content="Les Jeux Michto du Camping Gaming Master : des mini-jeux faits maison, jouables directement sur ton téléphone.">
+<meta property="og:title" content="Le Camping Gaming Master – Les Jeux Michto">
+<meta property="og:description" content="Ici tout le monde est cousin. Des mini-jeux faits maison, direct sur mobile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johnnypmu.github.io/camping-gaming-master/">
+<meta property="og:image" content="https://johnnypmu.github.io/camping-gaming-master/accueil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14100c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2314100c'/><text x='50' y='72' font-family='Arial' font-weight='bold' font-size='62' text-anchor='middle' fill='%23ff9a3c'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Knewave&family=Caveat+Brush&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --jaune:#ff9a3c; --rose:#9be37a; --bleu:#9be37a; --creme:#ffe2b8; --flamme:#e0541c; --encre:#14100c;
+    --bois:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 9px,rgba(255,255,255,.025) 9px 10px,transparent 10px 23px),
+           repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 5px),
+           radial-gradient(120% 60% at 30% 20%,#3a2a1c,#1c140d 70%);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* coup de pinceau (bords irréguliers) */
+    --pinceau:polygon(1% 18%,6% 6%,14% 12%,22% 3%,33% 9%,45% 2%,57% 8%,68% 1%,79% 9%,90% 3%,99% 12%,97% 32%,100% 52%,97% 74%,99% 92%,88% 97%,76% 91%,63% 99%,50% 93%,37% 100%,24% 94%,12% 99%,2% 90%,0% 70%,3% 50%,0% 32%);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Bangers',cursive;letter-spacing:1px;color:#2b1600;min-height:100vh;
-    background:linear-gradient(#ffb347 0%,#ff7e5f 45%,#7bc96f 45%,#4e9a42 100%);overflow-x:hidden}
-  .wrap{max-width:520px;margin:0 auto;padding:24px 16px 60px;text-align:center}
-  .soleil{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:160px;height:160px;border-radius:50%;
-    background:#fff3a0;box-shadow:0 0 60px #fff3a0;z-index:-1}
-  h1{font-size:64px;line-height:.95;color:#ffd700;-webkit-text-stroke:3px #2b1600;text-shadow:5px 5px 0 #2b1600;transform:rotate(-3deg);margin-top:20px}
-  h2{font-size:28px;color:#fff;-webkit-text-stroke:1.5px #2b1600;text-shadow:3px 3px 0 #2b1600;margin-top:10px}
-  .caravane{width:100%;max-width:360px;margin:20px auto 0;display:block;animation:roule 3s ease-in-out infinite}
-  @keyframes roule{0%,100%{transform:translateX(-8px) rotate(-1deg)}50%{transform:translateX(8px) rotate(1deg)}}
-  .panneau{background:#fff8e1;border:5px solid #2b1600;border-radius:18px;box-shadow:6px 6px 0 #2b1600;padding:18px;margin-top:24px}
-  .panneau p{font-size:26px}
-  .jeux{display:grid;gap:14px;margin-top:20px}
-  .jeu{display:flex;align-items:center;gap:12px;background:#ffd700;border:4px solid #2b1600;border-radius:14px;box-shadow:5px 5px 0 #2b1600;
-    padding:12px 16px;font-size:26px;color:#2b1600;text-decoration:none;text-align:left}
-  .jeu.bientot{background:#ddd;opacity:.75}
-  .jeu span{font-size:36px}
-  footer{margin-top:30px;font-size:18px;color:#fff;-webkit-text-stroke:1px #2b1600}
+  html{background:#0b0806;scroll-behavior:smooth}
+  body{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--creme);background:var(--grain),#0b0806;overflow-x:hidden}
+  .page{max-width:560px;margin:0 auto;background:url(fond-bois.jpg) top center/100% auto repeat-y,#1a130d;box-shadow:0 0 70px rgba(0,0,0,.9);min-height:100vh}
+  a{color:inherit}
+  .marker{font-family:Knewave,cursive;font-weight:400}
+
+  /* ---------- en-tête ---------- */
+  .tete{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px 8px}
+  .tete span{font-size:clamp(22px,6.4vw,32px);letter-spacing:.02em;color:var(--creme);text-shadow:2px 2px 0 #000}
+  .tete svg{width:clamp(44px,12vw,58px);height:auto}
+
+  /* ---------- bandeau ---------- */
+  .bandeau{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+
+  /* ---------- titre ---------- */
+  .hero{text-align:center;padding:4px 16px 6px;margin-top:-10px;position:relative}
+  h1{font-size:clamp(46px,14vw,78px);line-height:1;letter-spacing:.01em;transform:rotate(-2deg);filter:drop-shadow(0 3px 0 #2a1205) drop-shadow(0 7px 10px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(255,120,40,.35))}
+  h1 span{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .j{background-image:linear-gradient(180deg,#fff 0%,#fff3dc 45%,#ffe2b8 60%,#f0c48a 100%)}
+  h1 .m{background-image:linear-gradient(180deg,#fff 0%,#ffe2b8 30%,#ff9a3c 58%,#e0541c 100%)}
+  .slogan{display:inline-block;margin-top:6px;font-family:"Caveat Brush",cursive;font-size:clamp(24px,7.2vw,44px);white-space:nowrap;color:var(--rose);text-shadow:2px 2px 0 #000;
+    padding:0 6px 6px;background:linear-gradient(var(--rose),var(--rose)) left 94%/100% 3px no-repeat}
+  .slogan i{font-style:normal}
+
+  /* ---------- bouton pinceau ---------- */
+  .boutons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:22px 0 8px}
+  .pinceau{display:flex;align-items:center;justify-content:center;gap:14px;width:min(92%,460px);padding:16px 18px;text-decoration:none;
+    font-size:clamp(19px,5.6vw,36px);white-space:nowrap;color:#2a1205;background:linear-gradient(180deg,#ffc070,#ff8a2a 50%,#e0601c);clip-path:var(--pinceau);
+    filter:drop-shadow(0 4px 0 rgba(0,0,0,.6));transition:transform .15s}
+  .pinceau:hover{transform:rotate(-1deg) scale(1.03)}
+  .pinceau:active{transform:translateY(3px)}
+  .pinceau svg{width:1.3em;height:auto;flex:0 0 auto}
+
+  .devise{text-align:center;padding:0 34px;margin:26px 10px 10px;font-size:clamp(15px,4.6vw,32px);line-height:1.2;white-space:nowrap;color:var(--creme);text-shadow:2px 2px 0 #000;position:relative}
+  .devise::before,.devise::after{content:"";position:absolute;top:50%;width:34px;height:20px;transform:translateY(-50%);
+    background:linear-gradient(160deg,transparent 40%,var(--jaune) 40% 52%,transparent 52%),linear-gradient(200deg,transparent 40%,var(--bleu) 40% 52%,transparent 52%) 0 10px/100% 100% no-repeat}
+  .devise::before{left:-4px} .devise::after{right:-4px;transform:translateY(-50%) scaleX(-1)}
+
+  /* ---------- atouts ---------- */
+  .atouts{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 10px 8px}
+  .atout{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:4px 8px}
+  .atout + .atout{border-left:2px solid rgba(239,227,200,.25)}
+  .atout svg{width:clamp(30px,9vw,46px);height:auto;flex:0 0 auto}
+  .atout b{display:block;font-family:Knewave,cursive;font-weight:400;font-size:clamp(12px,3.4vw,18px);line-height:1.05}
+  .atout small{display:block;margin-top:3px;font-size:clamp(10px,2.7vw,13px);line-height:1.2;color:#d8ccb2}
+
+  /* ---------- caravane à jeux ---------- */
+  .jeux{padding:26px 12px 22px;text-align:center}
+  .jeux h2{font-size:clamp(30px,9vw,46px);line-height:1;transform:rotate(-1.5deg);color:var(--creme);text-shadow:3px 3px 0 #000}
+  .jeux h2 em{font-style:normal;color:var(--jaune);text-shadow:0 3px 0 #2a1205,0 0 12px rgba(255,120,40,.45)}
+  .jeux .sous{margin-top:6px;font-family:"Caveat Brush",cursive;font-size:clamp(20px,5.8vw,28px);color:var(--bleu);text-shadow:2px 2px 0 #000}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .card{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;padding:8px 8px 14px;border-radius:6px;
+    background:var(--grain),linear-gradient(180deg,#2e2418,#1a130c);border:3px solid #5b3f22;box-shadow:inset 0 0 0 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.6);transition:transform .15s}
+  a.card{grid-column:1/-1;border-color:var(--jaune);box-shadow:inset 0 0 0 2px rgba(0,0,0,.5),0 0 14px rgba(255,140,50,.35),0 8px 18px rgba(0,0,0,.6)}
+  a.card:hover{transform:translateY(-3px) rotate(-.4deg)}
+  .thumbwrap{position:relative;width:100%;margin-bottom:16px}
+  .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid #000;border-radius:4px;background:#120d08}
+  .thumb.vide{display:grid;place-items:center;background:radial-gradient(80% 90% at 50% 30%,#3b2a1a,#120d08 75%)}
+  .thumb.vide svg{width:62%;height:auto}
+  .thumb.prochain img{width:90%;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.8))}
+  .badge{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%) rotate(-2deg);white-space:nowrap;font-family:Knewave,cursive;font-size:13px;color:var(--encre);
+    padding:3px 12px;background:var(--bleu);clip-path:var(--pinceau)}
+  .card h3{font-family:Knewave,cursive;font-weight:400;font-size:clamp(20px,6vw,30px);line-height:1.05;text-shadow:2px 2px 0 #000}
+  .card p{margin-top:6px;font-size:clamp(13px,3.7vw,16px);line-height:1.3;color:#d8ccb2;font-weight:500}
+  .card .spacer{flex:1}
+  .play{margin-top:12px;align-self:stretch;font-family:Knewave,cursive;font-size:clamp(18px,5.4vw,24px);color:#2a1205;padding:10px;background:linear-gradient(180deg,#ffc070,#ff8a2a 50%,#e0601c);clip-path:var(--pinceau)}
+  .card.soon{opacity:.6}
+  .card.soon h3{font-size:clamp(15px,4.4vw,20px);margin-top:2px}
+
+  /* ---------- pied ---------- */
+  footer{display:flex;align-items:center;gap:12px;padding:18px 16px 24px;border-top:2px solid rgba(239,227,200,.18)}
+  footer svg{width:clamp(40px,11vw,56px);height:auto;flex:0 0 auto}
+  footer div{flex:1;text-align:center}
+  footer strong{display:block;font-family:Knewave,cursive;font-weight:400;font-size:clamp(16px,4.8vw,24px);color:var(--creme)}
+  footer span{display:block;margin-top:2px;font-size:clamp(11px,3vw,14px);letter-spacing:.06em;text-transform:uppercase;color:#cbbd9f}
+
+  a:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="soleil"></div>
-<div class="wrap">
-  <h1>LES JEUX<br>MICHTO !</h1>
-  <h2>Bienvenue au Camping Gaming Master</h2>
+<div class="page">
 
-  <svg class="caravane" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#2b1600" stroke-width="5" stroke-linejoin="round">
-      <rect x="40" y="30" width="230" height="100" rx="40" fill="#fff8e1"/>
-      <path d="M40 95 H270" stroke="#e63946" stroke-width="14"/>
-      <rect x="70" y="50" width="60" height="35" rx="8" fill="#8ecae6"/>
-      <rect x="150" y="50" width="45" height="70" rx="6" fill="#ffd700"/>
-      <rect x="215" y="50" width="40" height="35" rx="8" fill="#8ecae6"/>
-      <path d="M270 110 H330" />
-      <circle cx="120" cy="138" r="22" fill="#444"/>
-      <circle cx="120" cy="138" r="8" fill="#ccc"/>
-      <path d="M40 30 Q20 20 30 0" fill="none"/>
-    </g>
-  </svg>
+  <header class="tete">
+    <span class="marker">LE CAMPING</span>
+    <svg viewBox="0 0 70 40" aria-hidden="true" fill="none" stroke="#efe3c8" stroke-width="3" stroke-linejoin="round">
+      <path d="M6 30 V14 Q6 6 16 6 H44 Q54 6 54 16 V30 Z"/><rect x="13" y="12" width="12" height="8" rx="2"/><rect x="32" y="12" width="9" height="15" rx="2"/>
+      <path d="M54 26 H66"/><circle cx="20" cy="33" r="5" fill="#14100c"/><path d="M60 6 l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" stroke-width="1.5" fill="#efe3c8"/>
+    </svg>
+  </header>
 
-  <div class="panneau">
-    <p>Ici, c'est la famille, mon cousin !<br>Les mini-jeux arrivent très bientôt…</p>
+  <img class="bandeau" src="accueil.jpg" width="1008" height="815" alt="Le Camping Gaming Master – plateforme manouche de jeux mobiles">
+
+  <section class="hero">
+    <h1 class="marker"><span class="j">LES JEUX</span> <span class="m">MICHTO</span></h1>
+    <p class="slogan">Ici tout le monde est cousin <i>♡</i></p>
+
+    <div class="boutons">
+      <a class="pinceau marker" href="#jeux">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#14100c" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+        JOUE MAINTENANT
+        <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 H29 M21 3 L30 10 L21 17" fill="none" stroke="#14100c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <p class="devise marker">CHEZ NOUS, C'EST PAS NET,<br>MAIS C'EST CHEZ NOUS !</p>
+  </section>
+
+  <div class="atouts">
+    <div class="atout">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 4 H38 Q42 4 42 8 V30 Q42 34 38 34 H20 L10 42 V34 H6 Q2 34 2 30 V8 Q2 4 6 4Z" fill="#ff9a3c"/><path d="M22 28 C10 20 12 11 17 11 Q20 11 22 14 Q24 11 27 11 C32 11 34 20 22 28Z" fill="#14100c"/></svg>
+      <div><b>JEUX</b><small>Faits maison par des cousins pour des cousins</small></div>
+    </div>
+    <div class="atout">
+      <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 4 H36 Q46 4 47 16 Q48 30 40 30 Q35 30 31 24 H17 Q13 30 8 30 Q0 30 1 16 Q2 4 12 4Z" fill="#9be37a"/><path d="M13 11 V21 M8 16 H18" stroke="#14100c" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="13" r="2.6" fill="#14100c"/><circle cx="39" cy="18" r="2.6" fill="#14100c"/></svg>
+      <div><b style="color:#9be37a">100% MOBILE</b><small>Joue dans ton camping, chez toi, partout !</small></div>
+    </div>
+    <div class="atout">
+      <svg viewBox="0 0 50 34" aria-hidden="true" fill="none" stroke="#efe3c8" stroke-width="3" stroke-linejoin="round"><path d="M3 26 V12 Q3 4 12 4 H32 Q40 4 40 13 V26 Z"/><rect x="9" y="10" width="10" height="7" rx="2"/><rect x="25" y="10" width="8" height="13" rx="2"/><path d="M40 22 H48"/><circle cx="15" cy="28" r="4" fill="#14100c"/></svg>
+      <div><b>COMMUNAUTÉ MANOUCHE</b><small>Entre nous, on se comprend</small></div>
+    </div>
   </div>
 
-  <div class="jeux">
-    <div class="jeu bientot"><span>🚐</span> Bientôt : premier jeu michto</div>
-  </div>
+  <section class="jeux" id="jeux">
+    <h2 class="marker">LA CARAVANE <em>À JEUX</em></h2>
+    <p class="sous">Choisis ton jeu, mon cousin.</p>
+    <div id="games" class="grid"></div>
+  </section>
 
-  <footer>© Le Camping Gaming Master</footer>
+  <footer>
+    <svg viewBox="0 0 40 60" aria-hidden="true" fill="none" stroke="#efe3c8" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M27 3 L35 11 M29 9 L19 27"/><path d="M16 24 Q8 22 6 30 Q4 36 9 39 Q3 46 9 53 Q16 59 24 53 Q30 47 26 41 Q32 36 28 30 Q24 24 16 24Z" fill="#c98a3a" fill-opacity=".9"/><circle cx="16" cy="40" r="4" fill="#14100c"/><path d="M14 50 L20 47"/>
+    </svg>
+    <div><strong>LE CAMPING GAMING MASTER</strong><span>★ Depuis toujours (ou presque) ★</span></div>
+  </footer>
 </div>
+
+<script>
+  /* ============================================================
+     LISTE DES JEUX
+     Pour ajouter un jeu : mettre son dossier dans le dépôt
+     (ex. garer-la-caravane/index.html) puis ajouter une ligne ici.
+     image : vignette 16:10 (ex. "garer-la-caravane/vignette.jpg")
+     ============================================================ */
+  const GAMES = [
+    { titre: "Le Chou-Raveur Électrique", dossier: "chou-raveur", image: "chou-raveur/vignette.jpg",
+      description: "Dédé grimpe au poteau pour rebrancher la fête : vise le vert, sinon 220 volts dans la moustache !" },
+  ];
+
+  const CARAVANE = `<div class="thumb vide" aria-hidden="true"><svg viewBox="0 0 200 110" fill="none" stroke-width="5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #ff7a1a)">
+    <rect x="20" y="15" width="140" height="65" rx="28" stroke="#ffb26b"/><rect x="45" y="32" width="38" height="22" rx="5" stroke="#9be37a"/>
+    <rect x="100" y="32" width="26" height="44" rx="4" stroke="#ffd77a"/><path d="M160 70 H190" stroke="#ffb26b"/><circle cx="70" cy="85" r="13" stroke="#ffb26b"/></svg></div>`;
+
+  const cards = GAMES.map((g, i) => `
+      <a class="card" href="${g.dossier}/">
+        <div class="thumbwrap">
+          ${g.image ? `<img class="thumb" src="${g.image}" alt="${g.titre}" loading="lazy">` : CARAVANE}
+          <span class="badge">Jeu Nº${String(i + 1).padStart(2, "0")}</span>
+        </div>
+        <h3>${g.titre}</h3>
+        <p>${g.description || ""}</p>
+        <div class="spacer"></div>
+        <span class="play">▶ Jouer maintenant</span>
+      </a>`);
+  for (let i = 0; i < 2; i++) cards.push(`
+      <div class="card soon">
+        <div class="thumbwrap"><div class="thumb vide prochain" aria-hidden="true"><img src="caravane.webp" alt="" loading="lazy"></div></div>
+        <h3>Prochainement</h3>
+      </div>`);
+  document.getElementById("games").innerHTML = cards.join("");
+</script>
 </body>
 </html>
